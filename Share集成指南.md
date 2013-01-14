@@ -10,6 +10,7 @@
 
 3．嵌入代码
    打开*AppDelegate.h(*代表你的工程名字)。导入头文件ShareSDK.h。实现代码如下：
+`
 `#import <ShareSDK/ShareSDK.h>`
 `- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions`
 `{`
@@ -17,7 +18,7 @@
 `    //省略代码`
 `    ⋯⋯`
 `}`
-
+`
    然后，在处理请求URL的委托方法中加入ShareSDK的处理方法，如下：
 `- (BOOL)application:(UIApplication *)application handleOpenURL:(NSURL *)url
 {
