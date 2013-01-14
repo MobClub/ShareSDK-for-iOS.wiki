@@ -10,16 +10,16 @@
 
 3．嵌入代码
 打开*AppDelegate.h(*代表你的工程名字)。导入头文件ShareSDK.h。实现代码如下：
-#import <ShareSDK/ShareSDK.h>
+`#import <ShareSDK/ShareSDK.h>
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
 [AGShareSDK registerApp:@"520520test"];
 
 //省略代码
 	⋯⋯
-}
-	然后，在处理请求URL的委托方法中加入ShareSDK的处理方法，如下：
-- (BOOL)application:(UIApplication *)application handleOpenURL:(NSURL *)url
+}`
+   然后，在处理请求URL的委托方法中加入ShareSDK的处理方法，如下：
+`- (BOOL)application:(UIApplication *)application handleOpenURL:(NSURL *)url
 {
     return [ShareSDK handleOpenURL:url wxDelegate:self];
 }
@@ -27,14 +27,12 @@
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation
 {
     return  [ShareSDK handleOpenURL:url wxDelegate:self];
-}
+}`
    此处理方法已包括微信和QQ的回复处理，如果使用ShareSDK内置提示功能可以不需要再实现消息的微信和QQ的回复消息捕获。
-
 
 4．配置社区应用信息
    打开main.m文件，导入头文件ShareConfig.h（P.S. 此头文件必须在此文件下导入，否则会导致编译不通过）。如下：
-
-#import <UIKit/UIKit.h>
+`#import <UIKit/UIKit.h>
 #import <ShareSDK/ShareConfig.h>
 #import "AGAppDelegate.h"
 
@@ -43,13 +41,13 @@ int main(int argc, char *argv[])
     @autoreleasepool {
         return UIApplicationMain(argc, argv, nil, NSStringFromClass([AGAppDelegate class]));
     }
-}
+}`
    打开ShareSDKConfig.h文件，根据需求设置各个平台的App相关信息（每个平台的App都需要到相应平台上进行应用登记后来取的相关信息）。
 
 
 5. 用户授权
    要想操作相关平台提供的方法必须要先取得用户授权。ShareSDK提供了单独的授权接口来实现用户的登录授权。其代码如下：
-[ShareSDK authWithType:ShareTypeSinaWeibo result:^(SSAuthState state, id<ICMErrorInfo> error) {
+`[ShareSDK authWithType:ShareTypeSinaWeibo result:^(SSAuthState state, id<ICMErrorInfo> error) {
         if (state == SSAuthStateSuccess)
         {
             NSLog(@"成功");
@@ -58,7 +56,8 @@ int main(int argc, char *argv[])
         {
             NSLog(@"失败");
         }
-}];
+}];`
+
    第一个参数为需要进行授权的平台类型。第二个参数则是授权返回结果的处理方法。需要注意的是ShareSDK中提供的各种需要进行授权的接口（包括分享、获取用户信息等）都已经在内部进行授权检测判断，不需要开发者单独进行授权。
 授权界面效果如下所示：
 ![image](http://www.sharesdk.cn/media/attached/t3.png)
