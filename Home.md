@@ -201,3 +201,35 @@ In the - (BOOL) application: didFinishLaunchingWithOptions: method to check sett
 
 First, you need to create a content object that is used to specify what needs to share in the social platform. Then be shared through showShareActionSheet methods. share content usually after the ViewDidAppear event, in response to a user action for the method, such as: a method in response to the button press. Code is as follows:
 
+```
+NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"ShareSDK"  ofType:@"jpg"];
+    
+//Create a share content
+id<ISSContent> publishContent = [ShareSDK content:@"Share Content"
+                                          defaultContent:@" The default share content. No content displayed"
+                                          image:[ShareSDK imageWithPath:imagePath]
+                                          title:@"ShareSDK"
+                                          url:@"http://www.sharesdk.cn"
+                                          description:@"This is a test message"
+                                          mediaType:SSPublishContentMediaTypeNews];
+
+[ShareSDK showShareActionSheet:nil
+                     shareList:nil
+                     content:publishContent
+                     statusBarTips:YES
+                     authOptions:nil
+                     shareOptions: nil
+                     result:^(ShareType type, SSResponseState state, id<ISSPlatformShareInfo> statusInfo, id<ICMErrorInfo> error, BOOL end) {
+                                               if (state == SSResponseStateSuccess)
+                                               {
+                                                       NSLog(@"Share Success!");
+                                               }
+                                               else if (state == SSResponseStateFail)
+                                               {
+                                                       NSLog(@"Share Fail,Error code:%d,Error description:%@", [error errorCode], [error errorDescription]);
+                                               }
+                            }];
+```
+
+Operating results as shown below:
+
