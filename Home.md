@@ -641,7 +641,7 @@ In - application: didFinishLaunchingWithOptions: method add the following statem
 
        //Initialize YiXin Platform
        [ShareSDK connectYiXinWithAppId:@"yx0d9a9f9088ea44d78680f3274da1765f"
-                             yixinCls:[YXApi class]];
+                             yixinCls:[YXApi class] ];
 
       //……
 }
@@ -657,7 +657,7 @@ In this mode does not require initialize the application configuration by native
        //……
 
       //Importing YiXin needs external library type, if you do not share the YIXin can not call this method
-      [ShareSDK importYiXinClass:[YXApi class]];
+      [ShareSDK importYiXinClass:[YXApi class] ];
 
        //……
 }
