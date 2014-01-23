@@ -192,6 +192,7 @@ In the - (BOOL) application: didFinishLaunchingWithOptions: method to check sett
 
     return YES;
 }
+
 ```
 
 > Note: You must set rootViewController, otherwise it will lead to the pop-up authorized interface or share interface without reflecting by clicked, stuck phenomena. If you create using storyBoard application can omit this step, the system will automatically set rootViewController.
