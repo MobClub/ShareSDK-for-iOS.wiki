@@ -236,3 +236,75 @@ Operating results as shown below:
 ![img](http://getsharesdk.com/doc/images/3/3d/ios_doc_007.png)
 
 Click to [download the code](https://github.com/ShareSDKPlatform/ShareSDKIntegrationSample-for-iOS/archive/master.zip).
+
+## Option: Share menu integration for iPad
+
+If you need to display on the iPad, you need to use the + container; method to create a container object and call setIPadContainer series method to set the iPad container.
+
+In general, we recommend the use a child view of ViewController as the "anchor" to set the container. For example an existing button. This share interface or authorization interface to display correctly.
+
+Its implementation code as follows:
+
+```
+id<ISSContainer> container = [ShareSDK container];
+ [container setIPadContainerWithView:sender arrowDirect:UIPopoverArrowDirectionUp];
+```
+
+Then the container object passed in the first parameter of the showShareActionSheet method. such as:
+
+```
+//Pop-up the share menu
+[ShareSDK showShareActionSheet:container
+                         shareList:nil
+                         content:publishContent
+                         statusBarTips:YES
+                         authOptions:authOptions
+                         shareOptions:shareOptions
+                         result:^(ShareType type, SSResponseState state, id<ISSPlatformShareInfo> statusInfo, id<ICMErrorInfo> error, BOOL end) {
+                                if (state == SSResponseStateSuccess)
+                                {
+                                    NSLog(@"Share Success!");
+                                }
+                                else if (state == SSResponseStateFail)
+                                {
+                                    NSLog(@"Share Fail,Error code:%d,Error description:%@", [error errorCode], [error errorDescription]);
+                                }
+                            }];
+```
+
+## Option: Use server hosting mode initialization SDK
+
+To use the hosted mode can put the AppKey of social platforms into ShareSDK server hosting, no need to initialize the social platform information in native code. Configure the application information in the following figure:
+
+![img](http://getsharesdk.com/doc/images/8/83/ios_doc_008.png)
+
+Open *AppDelegate.m (* represents your project name), Import the ShareSDK.h file header
+
+```
+#import <ShareSDK/ShareSDK.h>
+```
+
+In the - (BOOL) application: didFinishLaunchingWithOptions: method calls registerApp method to initialize the SDK
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    [ShareSDK registerApp:@"api20" useAppTrusteeship:YES];    //参数为ShareSDK官网中添加应用后得到的AppKey
+    
+    //……
+
+    return YES;
+}
+```
+
+> Note: If you have previously been operated in step 3 to initialize, please change registerApp: method to registerApp: useAppTrusteeship: method. And methods useAppTrusteeship parameter is set to YES, to activate hosted mode.
+
+When using the server hosting the configuration information to initialize, due to get information from the server has a certain time delay, so as to ensure that you can call the relevant function after initialized platform, SDK provides a waitAppSettingComplete methods used to perform related operations wait for set completion of the App information. Its usage is as follows:
+
+```
+[ShareSDK waitAppSettingComplete:^{
+
+        // Calls the ShareSDK API
+
+}];
+```
