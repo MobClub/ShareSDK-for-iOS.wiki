@@ -546,3 +546,119 @@ Open *-Info.plist (* represents your project name). Find the URL types configura
 
 Then open *AppDelegate.m (* represents your project name) file, import Pinterest header files:
 
+```
+#import <Pinterest/Pinterest.h>
+```
+
+Check whether the method handleOpenURL added, if not then add the following code:
+
+```
+- (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
+{
+    return [ShareSDK handleOpenURL:url
+                            wxDelegate:self];
+}
+
+- (BOOL)application:(UIApplication *)application
+                openURL:(NSURL *)url
+                sourceApplication:(NSString *)sourceApplication
+                annotation:(id)annotation
+{
+    return [ShareSDK handleOpenURL:url
+                   sourceApplication:sourceApplication
+                   annotation:annotation
+                   wxDelegate:self];
+}
+```
+
+* Native code initialization:
+
+In - application: didFinishLaunchingWithOptions: method add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+       //...
+
+       //Initialize Pinterest
+       [ShareSDK connectPinterestWithClientId:@"1432928"       //This parameter is the application ClientID
+                                pinterestCls:[Pinterest class] ];
+
+
+       //...
+}
+```
+
+* Server hosting mode initialization
+
+In this mode does not require initialize the application configuration by native code. Since need to rely on Pinterest SDK to share, so you need to import the Pinterest SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+
+```
+[ShareSDK importPinterestClass:[Pinterest class] ];
+```
+
+## Option: Configure YiXin Platform
+
+Login YiXin open platform (http://open.yixin.im/) registration application and get the AppID, open *-Info.plist (* represents your project name). Add a URL Scheme for the client callback, in the format: YiXin AppID (eg: yx0d9a9f9088ea44d78680f3274da1765f). Procedure as shown:
+
+![img](http://getsharesdk.com/doc/images/7/75/ios_doc_009.png)
+
+Open * AppDelegate.m (* represents your project name) file, import YiXin SDK header file:
+
+```
+#import "YXApi.h"
+```
+
+Check whether the method handleOpenURL added, if not then add the following code:
+
+```
+- (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
+{
+    return [ShareSDK handleOpenURL:url
+                            wxDelegate:self];
+}
+
+- (BOOL)application:(UIApplication *)application
+                openURL:(NSURL *)url
+                sourceApplication:(NSString *)sourceApplication
+                annotation:(id)annotation
+{
+    return [ShareSDK handleOpenURL:url
+                   sourceApplication:sourceApplication
+                   annotation:annotation
+                   wxDelegate:self];
+}
+```
+
+* Native code initialization:
+
+In - application: didFinishLaunchingWithOptions: method add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+       //……
+
+       //Initialize YiXin Platform
+       [ShareSDK connectYiXinWithAppId:@"yx0d9a9f9088ea44d78680f3274da1765f"
+                             yixinCls:[YXApi class]];
+
+      //……
+}
+```
+
+* Server hosting mode initialization
+
+In this mode does not require initialize the application configuration by native code. Since need to rely on YiXin SDK to share, so you need to import the YiXin SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+       //……
+
+      //Importing YiXin needs external library type, if you do not share the YIXin can not call this method
+      [ShareSDK importYiXinClass:[YXApi class]];
+
+       //……
+}
+```
