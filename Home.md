@@ -26,6 +26,7 @@ After importing the final results as shown below:
 
 Add the following framework to your project:
 
+<div style="background-color:gray">
 SystemConfiguration.framework
 
 QuartzCore.framework
@@ -53,3 +54,4 @@ CoreText.framework        if not use Google+ can not add
 AssetsLibrary.framework        if not use Google+ can not add
 
 MessageUI.framework        if not use Mail or SMS can not add
+</div>
