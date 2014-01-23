@@ -196,3 +196,8 @@ In the - (BOOL) application: didFinishLaunchingWithOptions: method to check sett
 ```
 
 > Note: You must set rootViewController, otherwise it will lead to the pop-up authorized interface or share interface without reflecting by clicked, stuck phenomena. If you create using storyBoard application can omit this step, the system will automatically set rootViewController.
+
+## Step6: Share Content
+
+First, you need to create a content object that is used to specify what needs to share in the social platform. Then be shared through showShareActionSheet methods. share content usually after the ViewDidAppear event, in response to a user action for the method, such as: a method in response to the button press. Code is as follows:
+
