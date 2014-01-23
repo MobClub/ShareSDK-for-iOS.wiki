@@ -524,7 +524,7 @@ In this mode does not require initialize the application configuration by native
        //……
 
        [ShareSDK importGooglePlusClass:[GPPSignIn class]
-                            shareClass:[GPPShare class]];
+                            shareClass:[GPPShare class] ];
 
        //……
 }
