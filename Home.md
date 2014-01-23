@@ -319,3 +319,230 @@ Login WeChat open platform (http://open.weixin.qq.com/). Registration applicatio
 
 ![img](http://getsharesdk.com/doc/images/7/75/ios_doc_009.png)
 
+Open * AppDelegate.m (* represents your project name), import WeChat SDK header file:
+
+```
+#import "WXApi.h"
+```
+
+Check whether the handleOpenURL method added, if not then add the following code:
+
+```
+- (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
+{
+    return [ShareSDK handleOpenURL:url
+                            wxDelegate:self];
+}
+
+- (BOOL)application:(UIApplication *)application
+                openURL:(NSURL *)url
+                sourceApplication:(NSString *)sourceApplication
+                annotation:(id)annotation
+{
+    return [ShareSDK handleOpenURL:url
+                   sourceApplication:sourceApplication
+                   annotation:annotation
+                   wxDelegate:self];
+}
+```
+
+* Native code initialization
+
+In - application: didFinishLaunchingWithOptions: method add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+       //...
+
+       //Initialize WeChat Application
+      [ShareSDK connectWeChatWithAppId:@"wx6dd7a9b94f3dd72a"  // This parameter is the AppID of WeChat Application
+                             wechatCls:[WXApi class] ];
+      //...
+}
+```
+
+* Server hosting mode initialization
+
+In this mode does not require initialize the application configuration by native code. Since need to rely on WeChat SDK to share, so you need to import the WeChat SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+       //...
+
+      // Importing WeChat SDK, if you do not share the WeChat can not call this method
+      [ShareSDK importWeChatClass:[WXApi class] ];
+
+       //...
+}
+```
+
+## Option: Configure QQ Platform
+
+Login QQ Connect website (http://connect.qq.com/). Registered as a developer and registration applications made AppId (can be used the configure QZone application Id). Open *-Info.plist(* represents your project name). Add a callback for QQ client URL Scheme. in the format: "QQ" + AppId hexadecimal number (hexadecimal number conversion is not enough if appId 8 in leading zeros, such as the conversion is: 5FB8B52, then eventually fill as: QQ05FB8B52). Procedure as shown:
+
+![img](http://getsharesdk.com/doc/images/7/75/ios_doc_009.png)
+
+Then open the project * AppDelegate.m (* represents your project name) file, import QQSDK header file:
+
+```
+#import <TencentOpenAPI/QQApiInterface.h>
+#import <TencentOpenAPI/TencentOAuth.h>
+```
+
+Check whether the method handleOpenURL added, if not then add the following code:
+
+```
+- (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
+{
+    return [ShareSDK handleOpenURL:url
+                            wxDelegate:self];
+}
+
+- (BOOL)application:(UIApplication *)application
+                openURL:(NSURL *)url
+                sourceApplication:(NSString *)sourceApplication
+                annotation:(id)annotation
+{
+    return [ShareSDK handleOpenURL:url
+                   sourceApplication:sourceApplication
+                   annotation:annotation
+                   wxDelegate:self];
+}
+```
+
+* Native code initialization:
+
+In - (BOOL)application: didFinishLaunchingWithOptions: method, Add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+        //...
+
+        //Initialize QQ Platform
+        [ShareSDK connectQQWithQZoneAppKey:@"100371282"                 //Fill in the application of QQ AppId
+                         qqApiInterfaceCls:[QQApiInterface class]
+                           tencentOAuthCls:[TencentOAuth class] ];
+
+        //...
+}
+```
+
+* Server hosting mode initialization
+
+In this mode does not require initialize the application configuration by native code. Since need to rely on QQ SDK to share, so you need to import the QQ SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+        //...
+
+        //Importing QQ Connect and QQ friends require external libraries type, and if you do not QZone SSO and QQ friends to share can not call this method
+        [ShareSDK importQQClass:[QQApiInterface class] 
+                tencentOAuthCls:[TencentOAuth class] ];
+
+
+        //...
+}
+```
+
+> Note: The mobile QQ developer platform registered appId, when initializing need to use -connectQQWithAppId:qqApiCls: method.
+
+## Option: Configure Google+ Platform
+
+Login Google+ Developer Platform (https://code.google.com/apis/console/) Register the application and get the ClientID.
+
+Confirm whether GoogleOpenSource.framework and GooglePlus.framework have been added to the project. if not, from ShareSDK package Extend directory to GooglPlusSDK dragged into the project directory. As shown:
+
+![img](http://getsharesdk.com/doc/images/3/39/ios_doc_010.png)
+
+Open the Build Settings, add -ObjC to Other linker flags. Procedure as shown:
+
+![img](http://getsharesdk.com/doc/images/c/c1/ios_doc_011.jpg)
+
+Open (* represents your project name) *-Info.plist. Add a URL Scheme for Google+ callback client, in the format: BundleID (eg cn.appgo.sharebyone). Meanwhile URL identifier also need to fill BundleID. Procedure as shown:
+
+![img](http://getsharesdk.com/doc/images/a/a6/ios_doc_012.jpg)
+
+Then open the project * AppDelegate.m (* represents your project name) file. Importing Google+ header files:
+
+```
+#import <GoogleOpenSource/GoogleOpenSource.h>
+#import <GooglePlus/GooglePlus.h>
+```
+
+Check whether the method handleOpenURL added, if not then add the following code:
+
+```
+- (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
+{
+    return [ShareSDK handleOpenURL:url
+                            wxDelegate:self];
+}
+
+- (BOOL)application:(UIApplication *)application
+                openURL:(NSURL *)url
+                sourceApplication:(NSString *)sourceApplication
+                annotation:(id)annotation
+{
+    return [ShareSDK handleOpenURL:url
+                   sourceApplication:sourceApplication
+                   annotation:annotation
+                   wxDelegate:self];
+}
+```
+
+* Native code initialization:
+
+In - application: didFinishLaunchingWithOptions: method Add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+       //...
+
+       //Initialize Google+ Platform
+       [ShareSDK connectGooglePlusWithClientId:@"232554794995.apps.googleusercontent.com"        //Fill in the ClientID of application 
+                                             clientSecret:@"PEdFgtrMw97aCvf0joQj7EMk"                                          //Fill in the ClientSecret of application
+                                             redirectUri:@"http://localhost"                                                               //Redirect uri
+                                             signInCls:[GPPSignIn class]
+                                             shareCls:[GPPShare class] ];
+
+       //...
+}
+```
+
+* Server hosting mode initialization
+
+In this mode does not require initialize the application configuration by native code. Since need to rely on Google+ SDK to share, so you need to import the Google+ SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+       //……
+
+       [ShareSDK importGooglePlusClass:[GPPSignIn class]
+                            shareClass:[GPPShare class]];
+
+       //……
+}
+```
+
+> Note: integration of this platform, the system can only run on iOS 5.0 version above.
+
+## Option: Configure Pinterest Platform
+
+Login Pinterest Developer Platform (http://developers.pinterest.com/) registration application and get the ClientID.
+
+Confirm whether Pinterest.framework been added to the project, if not from ShareSDK package Extend directory to Pinterest.embeddedframework dragged into the project directory. Figure:
+
+![img](http://getsharesdk.com/doc/images/f/f9/ios_doc_013.png)
+
+Open *-Info.plist (* represents your project name). Find the URL types configuration items (if not then add), in the URL types -- URL Schemes add a Scheme for Pinterest's (if not add will cause not return application). The format is: pin + clientID (which you are applying in Pinterest clientID). Such as: pin1432928. As shown:
+
+![img](http://getsharesdk.com/doc/images/e/e5/ios_doc_014.jpg)
+
+Then open *AppDelegate.m (* represents your project name) file, import Pinterest header files:
+
