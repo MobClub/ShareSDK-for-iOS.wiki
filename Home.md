@@ -62,7 +62,7 @@ Adding steps shown below:
 
 ## Step3: Import the header files and registry ShareSDK AppKey
 
-* Login ShareSDK official website add applications and get AppKey. If you have not yet registered, please click here to register
+* Login ShareSDK official website add applications and get AppKey. If you have not yet registered, please [click here to register](http://sharesdk.cn/Customer/register)
 
 * Initialization ShareSDK
 
@@ -83,3 +83,156 @@ In the - (BOOL) application: didFinishLaunchingWithOptions: method calls registe
     return YES;
 }
 ```
+
+## Step4: Configure the socialization platform AppKeys
+
+In the - (BOOL) application: didFinishLaunchingWithOptions: method, add the following statement to the application of social platform for each set.
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    //……
+
+    //Initialize SinaWeibo Application
+    [ShareSDK connectSinaWeiboWithAppKey:@"3201194191"
+                             appSecret:@"0334252914651e8f76bad63337b3b78f"
+                             redirectUri:@"http://appgo.cn"];
+
+    //Initialize TencentWeibo Application
+    [ShareSDK connectTencentWeiboWithAppKey:@"801307650"
+                             appSecret:@"ae36f4ee3946e1cbb98d6965b0b2ff5c"
+                             redirectUri:@"http://www.sharesdk.cn"];
+
+    //Initialize QZone Application
+    [ShareSDK connectQZoneWithAppKey:@"100371282"
+                             appSecret:@"aed9b0303e3ed1e27bae87c33761161d"];
+
+    //Initialize NetEase Weibo Application
+    [ShareSDK connect163WeiboWithAppKey:@"T5EI7BXe13vfyDuy"
+                             appSecret:@"gZxwyNOvjFYpxwwlnuizHRRtBRZ2lV1j"
+                             redirectUri:@"http://www.shareSDK.cn"];
+
+    //Initialize Sohu Weibo Application
+    [ShareSDK connectSohuWeiboWithConsumerKey:@"SAfmTG1blxZY3HztESWx"
+                             consumerSecret:@"yfTZf]!rVwh*3dqQuVJVsUL37!F}!yS9S!Orcsij"
+                             redirectUri:@"http://www.sharesdk.cn"};   
+
+    //Initialize DouBan Application
+    [ShareSDK connectDoubanWithAppKey:@"07d08fbfc1210e931771af3f43632bb9"
+                             appSecret:@"e32896161e72be91"
+                             redirectUri:@"http://dev.kumoway.com/braininference/infos.php"];
+
+    //Initialize RenRen Application
+    [ShareSDK connectRenRenWithAppKey:@"fc5b8aed373c4c27a05b712acba0f8c3"
+                             appSecret:@"f29df781abdd4f49beca5a2194676ca4"];
+
+    //Initialize KaiXin Application
+    [ShareSDK connectKaiXinWithAppKey:@"358443394194887cee81ff5890870c7c"
+                             appSecret:@"da32179d859c016169f66d90b6db2a23"
+                             redirectUri:@"http://www.sharesdk.cn/"];
+
+    //Initialize Instapaper Application
+    [ShareSDK connectInstapaperWithAppKey:@"4rDJORmcOcSAZL1YpqGHRI605xUvrLbOhkJ07yO0wWrYrc61FA"
+                             appSecret:@"GNr1GespOQbrm8nvd7rlUsyRQsIo3boIbMguAl9gfpdL0aKZWe"];
+
+    //Initialize YouDaoNote Application
+    [ShareSDK connectYouDaoNoteWithConsumerKey:@"dcde25dca105bcc36884ed4534dab940"
+                             consumerSecret:@"d98217b4020e7f1874263795f44838fe"
+                             redirectUri:@"http://www.sharesdk.cn/"];
+
+    //Initialize Facebook Application
+    [ShareSDK connectFacebookWithAppKey:@"107704292745179"
+                             appSecret:@"38053202e1a5fe26c80c753071f0b573"];
+    
+    //Initialize Twitter Application
+    [ShareSDK connectTwitterWithConsumerKey:@"mnTGqtXk0TYMXYTN7qUxg"
+                             consumerSecret:@"ROkFqr8c3m1HXqS3rm3TJ0WkAJuwBOSaWhPbZ9Ojuc"
+                             redirectUri:@"http://www.sharesdk.cn"];
+
+    //Initialize Sohu SuiShenKan Application
+    [ShareSDK connectSohuKanWithAppKey:@"e16680a815134504b746c86e08a19db0"
+                             appSecret:@"b8eec53707c3976efc91614dd16ef81c"
+                             redirectUri:@"http://sharesdk.cn"];
+    
+    //Initialize Pocket Application
+    [ShareSDK connectPocketWithConsumerKey:@"11496-de7c8c5eb25b2c9fcdc2b627"
+                             redirectUri:@"pocketapp1234"];
+    
+    //Initialize Evernote Application
+    [ShareSDK connectEvernoteWithType:SSEverNoteTypeSandbox
+                             consumerKey:@"sharesdk-7807"
+                             consumerSecret:@"d05bf86993836004"];
+
+    //Initialize LinkedIn Application
+    [ShareSDK connectLinkedInWithApiKey:@"ejo5ibkye3vo"
+                             secretKey:@"cC7B2jpxITqPLZ5M"
+                             redirectUri:@"http://sharesdk.cn"];
+
+    //……
+}
+```
+
+> Note: You can integrate the platform according to their needs to select some platform initialization. AppKey specified in the configuration information needed to relevant social platform to get registered by the application.
+
+## Step5: Set rootViewController property
+
+In the - (BOOL) application: didFinishLaunchingWithOptions: method to check settings window object rootViewController property. If not, then set. Similar to the following code:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    //……
+
+    self.window = [[[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]] autorelease];
+
+    self.viewController = [[[UINavigationController alloc] init] autorelease];       
+    
+    self.window.rootViewController = self.viewController;
+    [self.window makeKeyAndVisible];
+
+    return YES;
+}
+```
+
+> Note: You must set rootViewController, otherwise it will lead to the pop-up authorized interface or share interface without reflecting by clicked, stuck phenomena. If you create using storyBoard application can omit this step, the system will automatically set rootViewController.
+
+## Step6: Share Content
+
+First, you need to create a content object that is used to specify what needs to share in the social platform. Then be shared through showShareActionSheet methods. share content usually after the ViewDidAppear event, in response to a user action for the method, such as: a method in response to the button press. Code is as follows:
+
+```
+NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"ShareSDK"  ofType:@"jpg"];
+    
+//Create a share content
+id<ISSContent> publishContent = [ShareSDK content:@"Share Content"
+                                          defaultContent:@" The default share content. No content displayed"
+                                          image:[ShareSDK imageWithPath:imagePath]
+                                          title:@"ShareSDK"
+                                          url:@"http://www.sharesdk.cn"
+                                          description:@"This is a test message"
+                                          mediaType:SSPublishContentMediaTypeNews];
+
+[ShareSDK showShareActionSheet:nil
+                     shareList:nil
+                     content:publishContent
+                     statusBarTips:YES
+                     authOptions:nil
+                     shareOptions: nil
+                     result:^(ShareType type, SSResponseState state, id<ISSPlatformShareInfo> statusInfo, id<ICMErrorInfo> error, BOOL end) {
+                                               if (state == SSResponseStateSuccess)
+                                               {
+                                                       NSLog(@"Share Success!");
+                                               }
+                                               else if (state == SSResponseStateFail)
+                                               {
+                                                       NSLog(@"Share Fail,Error code:%d,Error description:%@", [error errorCode], [error errorDescription]);
+                                               }
+                            }];
+```
+
+Operating results as shown below:
+
+![img](http://getsharesdk.com/doc/images/9/91/ios_doc_006.png)
+![img](http://getsharesdk.com/doc/images/3/3d/ios_doc_007.png)
+
+Click to [download the code](https://github.com/ShareSDKPlatform/ShareSDKIntegrationSample-for-iOS/archive/master.zip).
