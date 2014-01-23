@@ -55,3 +55,31 @@ AssetsLibrary.framework        if not use Google+ can not add
 
 MessageUI.framework        if not use Mail or SMS can not add
 ```
+
+Adding steps shown below:
+
+![img](http://getsharesdk.com/doc/images/6/63/ios_doc_005.jpg)
+
+## Step3: Import the header files and registry ShareSDK AppKey
+
+* Login ShareSDK official website add applications and get AppKey. If you have not yet registered, please click here to register
+
+* Initialization ShareSDK
+
+Open *AppDelegate.m (* represents your project name), import ShareSDK.h header file:
+
+```
+#import <ShareSDK/ShareSDK.h>
+```
+
+In the - (BOOL) application: didFinishLaunchingWithOptions: method calls registerApp method to initialize the SDK
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    [ShareSDK registerApp:@"api20"];     // Parameter is the AppKey that added ShareSDK application from the official website
+    
+    //……
+    return YES;
+}
+```
