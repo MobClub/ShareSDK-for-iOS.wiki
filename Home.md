@@ -308,3 +308,145 @@ When using the server hosting the configuration information to initialize, due t
 
 }];
 ```
+
+## Option: Configure WeChat Platform
+
+There is a [WeChat platform integration examples](https://github.com/ShareSDKPlatform/ShareSDKWeChatIntegrationSample) available for download.
+
+Login WeChat open platform (http://open.weixin.qq.com/). Registration application and obtain the AppID, open *-Info.plist (* represents your project name). Add a WeChat callback URL Scheme, The format is: WeChat AppID (eg: wx4868b35061f87885). Procedure as shown:
+
+![img](http://getsharesdk.com/doc/images/7/75/ios_doc_009.png)
+
+Open * AppDelegate.m (* represents your project name), import WeChat SDK header file:
+
+```
+#import "WXApi.h"
+```
+
+Check whether the handleOpenURL method added, if not then add the following code:
+
+```
+- (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
+{
+    return [ShareSDK handleOpenURL:url
+                            wxDelegate:self];
+}
+
+- (BOOL)application:(UIApplication *)application
+                openURL:(NSURL *)url
+                sourceApplication:(NSString *)sourceApplication
+                annotation:(id)annotation
+{
+    return [ShareSDK handleOpenURL:url
+                   sourceApplication:sourceApplication
+                   annotation:annotation
+                   wxDelegate:self];
+}
+```
+
+* Native code initialization
+
+In - application: didFinishLaunchingWithOptions: method add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+       //……
+
+       //Initialize WeChat Application
+       [ShareSDK connectWeChatWithAppId:@"wx6dd7a9b94f3dd72a"        // This parameter is the AppID of WeChat Application
+                                               wechatCls:[WXApi class]];
+
+      //……
+}
+```
+
+* Server hosting mode initialization
+
+In this mode does not require initialize the application configuration by native code. Since need to rely on WeChat SDK to share, so you need to import the WeChat SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+       //……
+
+      // Importing WeChat SDK, if you do not share the WeChat can not call this method
+      [ShareSDK importWeChatClass:[WXApi class]];
+
+       //……
+}
+```
+
+## Option: Configure QQ Platform
+
+Login QQ Connect website (http://connect.qq.com/). Registered as a developer and registration applications made AppId (can be used the configure QZone application Id). Open *-Info.plist(* represents your project name). Add a callback for QQ client URL Scheme. in the format: "QQ" + AppId hexadecimal number (hexadecimal number conversion is not enough if appId 8 in leading zeros, such as the conversion is: 5FB8B52, then eventually fill as: QQ05FB8B52). Procedure as shown:
+
+![img](http://getsharesdk.com/doc/images/7/75/ios_doc_009.png)
+
+Then open the project * AppDelegate.m (* represents your project name) file, import QQSDK header file:
+
+```
+#import <TencentOpenAPI/QQApiInterface.h>
+#import <TencentOpenAPI/TencentOAuth.h>
+```
+
+Check whether the method handleOpenURL added, if not then add the following code:
+
+```
+- (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
+{
+    return [ShareSDK handleOpenURL:url
+                            wxDelegate:self];
+}
+
+- (BOOL)application:(UIApplication *)application
+                openURL:(NSURL *)url
+                sourceApplication:(NSString *)sourceApplication
+                annotation:(id)annotation
+{
+    return [ShareSDK handleOpenURL:url
+                   sourceApplication:sourceApplication
+                   annotation:annotation
+                   wxDelegate:self];
+}
+```
+
+* Native code initialization:
+
+In - (BOOL)application: didFinishLaunchingWithOptions: method, Add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+        //……
+
+        //添加QQ应用
+        [ShareSDK connectQQWithQZoneAppKey:@"100371282"                 //该参数填入申请的QQ AppId
+                                          qqApiInterfaceCls:[QQApiInterface class]
+                                           tencentOAuthCls:[TencentOAuth class]];
+
+        //……
+}
+```
+
+* Server hosting mode initialization
+
+In this mode does not require initialize the application configuration by native code. Since need to rely on QQ SDK to share, so you need to import the QQ SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+
+```
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+        //……
+
+        //导入QQ互联和QQ好友分享需要的外部库类型，如果不需要QQ空间SSO和QQ好友分享可以不调用此方法
+        [ShareSDK importQQClass:[QQApiInterface class] 
+                      tencentOAuthCls:[TencentOAuth class]];
+
+
+        //……
+}
+```
+
+> Note: The mobile QQ developer platform registered appId, when initializing need to use -connectQQWithAppId:qqApiCls: method.
+
+## Option: Configure Google+ Platform
