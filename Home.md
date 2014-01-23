@@ -2,7 +2,7 @@
 
 ## Step1: The ShareSDK into your project. 
 
-* Login ShareSDK official website to download and extract the latest version of the SDK. If you have not downloaded yet, please [http://sharesdk.cn/Download click here] to download or access http://sharesdk.cn/Download. After extracting the following diagram
+* Login ShareSDK official website to download and extract the latest version of the SDK. If you have not downloaded yet, please [click here](http://sharesdk.cn/Download) to download or access http://sharesdk.cn/Download. After extracting the following diagram
 
 ![img](http://getsharesdk.com/doc/images/c/ca/ios_doc_001.png)
 
