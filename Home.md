@@ -1,64 +1,47 @@
-# iOS Getting Started Guide
+# How to integrate ShareSDK easily
 
-## Step1: The ShareSDK into your project. 
+## Step 1：import the ShareSDK to your project
 
-* Login ShareSDK official website to download and extract the latest version of the SDK. If you have not downloaded yet, please [click here](http://sharesdk.cn/Download) to download or access http://sharesdk.cn/Download. After extracting the following diagram
+1、Download the latest version of the ShareSDK, then you will get the following files.
 
-![img](http://getsharesdk.com/doc/images/c/ca/ios_doc_001.png)
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-1.png)
 
-* Put the ShareSDK framework directory into your project
+2、Select the ShareSDK file and drag into your project (or just holding down the Control key on your keyboard and click your project,namely right-click your project, and choose “Add Files to …”).
 
-Decompress the SDK download archive. Directly drag ShareSDK directory to the project, as shown:
+then you will see the following window, check the "Copy items into destination group's folder (if needed)" and click "Finish" button.
 
-![img](http://getsharesdk.com/doc/images/c/cc/ios_doc_002.png)
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-2.png)
 
-After dragging the project, the following dialog box, check the "Copy items into destination group's folder (if needed)", and click "Finish" button, as
+3、Now you have added the ShareSDK file to your project and it will look like this:
 
-![img](http://getsharesdk.com/doc/images/4/4b/ios_doc_003.png)
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-3.png)
 
-After importing the final results as shown below:
+## Step 2：add the necessary Framework
 
-![img](http://getsharesdk.com/doc/images/e/e6/ios_doc_004.png)
+**Indispensable Framework：**
 
-> Note: Be sure to select "Create groups for any added folders" radio button group in the steps above. If you choose the "Create folder references for any added folders", a reference to a blue folder will be added to the project and can not find its resources.
-
-## Step2: Add dependency
-
-Add the following framework to your project:
-
-```
-SystemConfiguration.framework
-
-QuartzCore.framework
-
-CoreTelephony.framework
-
-libicucore.dylib
-
+SystemConfiguration.framework  
+QuartzCore.framework  
+CoreTelephony.framework  
+libicucore.dylib 
 libz.1.2.5.dylib
 
-libstdc++.dylib        if not use the SSO Login of QZone or QQ Friend share can not add.
+**Optional Framework：**
 
-libsqlite3.dylib        if not use the SSO Login of QZone or QQ Friend share can not add.
+libstdc++.dylib       necessary for the SSO Login of QZone or QQ Friend share 
+libsqlite3.dylib      necessary for the SSO Login of QZone or QQ Friend share 
+Security.framework    necessary for the SSO Login of QZone or QQ Friend share or Google+ platform
+CoreMotion.framework        necessary for Google+ platform
+CoreLocation.framework      necessary for Google+ platform 
+MediaPlayer.framework       necessary for Google+ platform 
+CoreText.framework          necessary for Google+ platform
+AssetsLibrary.framework     necessary for Google+ platform 
+MessageUI.framework         necessary for Mail or SMS 
 
-Security.framework        if not use the SSO Login of QZone or QQ Friend share or Google+ can not add.
+The steps of adding the framework:
 
-CoreMotion.framework        if not use Google+ can not add
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-4.png)
 
-CoreLocation.framework        if not use Google+ can not add
-
-MediaPlayer.framework        if not use Google+ can not add
-
-CoreText.framework        if not use Google+ can not add
-
-AssetsLibrary.framework        if not use Google+ can not add
-
-MessageUI.framework        if not use Mail or SMS can not add
-```
-
-Adding steps shown below:
-
-![img](http://getsharesdk.com/doc/images/6/63/ios_doc_005.jpg)
 
 ## Step3: Import the header files and registry ShareSDK AppKey
 
