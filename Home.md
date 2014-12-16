@@ -1,6 +1,6 @@
 # How to integrate ShareSDK easily
 
-## Step 1：import the ShareSDK to your project
+## Step 1：Import the ShareSDK to your project
 
 1、Download the latest version of the ShareSDK, then you will get the following files.
 
@@ -27,10 +27,13 @@ libicucore.dylib
 libz.1.2.5.dylib
 
 **Optional Framework：**
+Social.framework     necessary for the SSO Login Tencent weibo（iOS6.0+）
+Accounts.framework   necessary for the SSO Login Tencent weibo（iOS6.0+）
 
 libstdc++.dylib       necessary for the SSO Login of QZone or QQ Friend share 
 libsqlite3.dylib      necessary for the SSO Login of QZone or QQ Friend share 
 Security.framework    necessary for the SSO Login of QZone or QQ Friend share or Google+ platform
+
 CoreMotion.framework        necessary for Google+ platform
 CoreLocation.framework      necessary for Google+ platform 
 MediaPlayer.framework       necessary for Google+ platform 
@@ -43,258 +46,209 @@ The steps of adding the framework:
 ![img](http://www.mob.com/html/images/github/sharesdk-integrate-4.png)
 
 
-## Step3: Import the header files and registry ShareSDK AppKey
+## Step3: import the header files and register for a Appkey
 
-* Login ShareSDK official website add applications and get AppKey. If you have not yet registered, please [click here to register](http://sharesdk.cn/Customer/register)
+1、Log in to http://reg.sharesdk.cn/ to register to be a Mob developer , and click [here](http://dashboard.mob.com/ShareSDK#/) to create a Mob application, then you will get the Appkey.
 
-* Initialization ShareSDK
-
-Open *AppDelegate.m (* represents your project name), import ShareSDK.h header file:
+2、Open AppDelegate.m to import the .h file 
 
 ```
 #import <ShareSDK/ShareSDK.h>
 ```
 
-In the - (BOOL) application: didFinishLaunchingWithOptions: method calls registerApp method to initialize the SDK
-
+and add the initialize code to the -(BOOL)application: didFinishLaunchingWithOptions: method 
 ```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-    [ShareSDK registerApp:@"api20"];     // Parameter is the AppKey that added ShareSDK application from the official website
-    
-    //……
-    return YES;
-}
-```
-
-## Step4: Configure the socialization platform AppKeys
-
-In the - (BOOL) application: didFinishLaunchingWithOptions: method, add the following statement to the application of social platform for each set.
-
-```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-    //……
-
-    //Initialize SinaWeibo Application
-    [ShareSDK connectSinaWeiboWithAppKey:@"3201194191"
-                             appSecret:@"0334252914651e8f76bad63337b3b78f"
-                             redirectUri:@"http://appgo.cn"];
-
-    //Initialize TencentWeibo Application
-    [ShareSDK connectTencentWeiboWithAppKey:@"801307650"
-                             appSecret:@"ae36f4ee3946e1cbb98d6965b0b2ff5c"
-                             redirectUri:@"http://www.sharesdk.cn"];
-
-    //Initialize QZone Application
-    [ShareSDK connectQZoneWithAppKey:@"100371282"
-                             appSecret:@"aed9b0303e3ed1e27bae87c33761161d"];
-
-    //Initialize NetEase Weibo Application
-    [ShareSDK connect163WeiboWithAppKey:@"T5EI7BXe13vfyDuy"
-                             appSecret:@"gZxwyNOvjFYpxwwlnuizHRRtBRZ2lV1j"
-                             redirectUri:@"http://www.shareSDK.cn"];
-
-    //Initialize Sohu Weibo Application
-    [ShareSDK connectSohuWeiboWithConsumerKey:@"SAfmTG1blxZY3HztESWx"
-                             consumerSecret:@"yfTZf]!rVwh*3dqQuVJVsUL37!F}!yS9S!Orcsij"
-                             redirectUri:@"http://www.sharesdk.cn"};   
-
-    //Initialize DouBan Application
-    [ShareSDK connectDoubanWithAppKey:@"07d08fbfc1210e931771af3f43632bb9"
-                             appSecret:@"e32896161e72be91"
-                             redirectUri:@"http://dev.kumoway.com/braininference/infos.php"];
-
-    //Initialize RenRen Application
-    [ShareSDK connectRenRenWithAppKey:@"fc5b8aed373c4c27a05b712acba0f8c3"
-                             appSecret:@"f29df781abdd4f49beca5a2194676ca4"];
-
-    //Initialize KaiXin Application
-    [ShareSDK connectKaiXinWithAppKey:@"358443394194887cee81ff5890870c7c"
-                             appSecret:@"da32179d859c016169f66d90b6db2a23"
-                             redirectUri:@"http://www.sharesdk.cn/"];
-
-    //Initialize Instapaper Application
-    [ShareSDK connectInstapaperWithAppKey:@"4rDJORmcOcSAZL1YpqGHRI605xUvrLbOhkJ07yO0wWrYrc61FA"
-                             appSecret:@"GNr1GespOQbrm8nvd7rlUsyRQsIo3boIbMguAl9gfpdL0aKZWe"];
-
-    //Initialize YouDaoNote Application
-    [ShareSDK connectYouDaoNoteWithConsumerKey:@"dcde25dca105bcc36884ed4534dab940"
-                             consumerSecret:@"d98217b4020e7f1874263795f44838fe"
-                             redirectUri:@"http://www.sharesdk.cn/"];
-
-    //Initialize Facebook Application
-    [ShareSDK connectFacebookWithAppKey:@"107704292745179"
-                             appSecret:@"38053202e1a5fe26c80c753071f0b573"];
-    
-    //Initialize Twitter Application
-    [ShareSDK connectTwitterWithConsumerKey:@"mnTGqtXk0TYMXYTN7qUxg"
-                             consumerSecret:@"ROkFqr8c3m1HXqS3rm3TJ0WkAJuwBOSaWhPbZ9Ojuc"
-                             redirectUri:@"http://www.sharesdk.cn"];
-
-    //Initialize Sohu SuiShenKan Application
-    [ShareSDK connectSohuKanWithAppKey:@"e16680a815134504b746c86e08a19db0"
-                             appSecret:@"b8eec53707c3976efc91614dd16ef81c"
-                             redirectUri:@"http://sharesdk.cn"];
-    
-    //Initialize Pocket Application
-    [ShareSDK connectPocketWithConsumerKey:@"11496-de7c8c5eb25b2c9fcdc2b627"
-                             redirectUri:@"pocketapp1234"];
-    
-    //Initialize Evernote Application
-    [ShareSDK connectEvernoteWithType:SSEverNoteTypeSandbox
-                             consumerKey:@"sharesdk-7807"
-                             consumerSecret:@"d05bf86993836004"];
-
-    //Initialize LinkedIn Application
-    [ShareSDK connectLinkedInWithApiKey:@"ejo5ibkye3vo"
-                             secretKey:@"cC7B2jpxITqPLZ5M"
-                             redirectUri:@"http://sharesdk.cn"];
-
-    //……
-}
-```
-
-> Note: You can integrate the platform according to their needs to select some platform initialization. AppKey specified in the configuration information needed to relevant social platform to get registered by the application.
-
-## Step5: Set rootViewController property
-
-In the - (BOOL) application: didFinishLaunchingWithOptions: method to check settings window object rootViewController property. If not, then set. Similar to the following code:
-
-```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-    //……
-
-    self.window = [[[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]] autorelease];
-
-    self.viewController = [[[UINavigationController alloc] init] autorelease];       
-    
-    self.window.rootViewController = self.viewController;
-    [self.window makeKeyAndVisible];
-
-    return YES;
+-	(BOOL)application:(UIApplication )application didFinishLaunchingWithOptions:(NSDictionary )launchOptions 
+{     
+       [ShareSDK registerApp:@"***"]; // *** is the AppKey that you just got 
+       //……     
+       return YES; 
 }
 
 ```
 
-> Note: You must set rootViewController, otherwise it will lead to the pop-up authorized interface or share interface without reflecting by clicked, stuck phenomena. If you create using storyBoard application can omit this step, the system will automatically set rootViewController.
+## Step 4：choose the platforms that you need and initialize them
 
-## Step6: Share Content
-
-First, you need to create a content object that is used to specify what needs to share in the social platform. Then be shared through showShareActionSheet methods. share content usually after the ViewDidAppear event, in response to a user action for the method, such as: a method in response to the button press. Code is as follows:
+Add the the initialized codes of platform that you need to the -(BOOL) application: didFinishLaunchingWithOptions: method
 
 ```
-NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"ShareSDK"  ofType:@"jpg"];
-    
-//Create a share content
-id<ISSContent> publishContent = [ShareSDK content:@"Share Content"
-                                          defaultContent:@" The default share content. No content displayed"
-                                          image:[ShareSDK imageWithPath:imagePath]
-                                          title:@"ShareSDK"
-                                          url:@"http://www.sharesdk.cn"
-                                          description:@"This is a test message"
-                                          mediaType:SSPublishContentMediaTypeNews];
+-	(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{     
+[ShareSDK registerApp:@"***"];  //you just added it
 
-[ShareSDK showShareActionSheet:nil
-                     shareList:nil
-                     content:publishContent
-                     statusBarTips:YES
-                     authOptions:nil
-                     shareOptions: nil
-                     result:^(ShareType type, SSResponseState state, id<ISSPlatformShareInfo> statusInfo, id<ICMErrorInfo> error, BOOL end) {
-                                               if (state == SSResponseStateSuccess)
-                                               {
-                                                       NSLog(@"Share Success!");
-                                               }
-                                               else if (state == SSResponseStateFail)
-                                               {
-                                                       NSLog(@"Share Fail,Error code:%d,Error description:%@", [error errorCode], [error errorDescription]);
-                                               }
-                            }];
+//… … 
+
+//Initialize SinaWeibo Application 
+[ShareSDK connectSinaWeiboWithAppKey:@"3201194191"                              
+appSecret:@"0334252914651e8f76bad63337b3b78f"                              
+redirectUri:@"http://appgo.cn"];      
+   
+//Initialize QZone Application 
+[ShareSDK connectQZoneWithAppKey:@"100371282"                              
+appSecret:@"aed9b0303e3ed1e27bae87c33761161d"];   
+
+//Initialize Facebook Application 
+[ShareSDK connectFacebookWithAppKey:@"107704292745179"                              
+appSecret:@"38053202e1a5fe26c80c753071f0b573"];   
+  
+//Initialize Twitter Application 
+[ShareSDK connectTwitterWithConsumerKey:@"mnTGqtXk0TYMXYTN7qUxg"                              
+consumerSecret:@"ROkFqr8c3m1HXqS3rm3TJ0WkAJuwBOSaWhPbZ9Ojuc"                              
+redirectUri:@"http://www.sharesdk.cn"];    
+
+//… … 
+return YES;
+}
+
+}
 ```
 
-Operating results as shown below:
+> PS:the parameters of above connect… method are relevant with the social platform.If you don’t have the platform’ application, then you should go that platform and create one.
 
-![img](http://getsharesdk.com/doc/images/9/91/ios_doc_006.png)
+## Step 5：point out the rootViewController
 
-![img](http://getsharesdk.com/doc/images/3/3d/ios_doc_007.png)
+If you create the project with storyboard ,then just ignore this step,
+the system will set the rootViewController automatically.
 
-Click to [download the code](https://github.com/ShareSDKPlatform/ShareSDKIntegrationSample-for-iOS/archive/master.zip).
-
-## Option: Share menu integration for iPad
-
-If you need to display on the iPad, you need to use the + container; method to create a container object and call setIPadContainer series method to set the iPad container.
-
-In general, we recommend the use a child view of ViewController as the "anchor" to set the container. For example an existing button. This share interface or authorization interface to display correctly.
-
-Its implementation code as follows:
+Otherwise,you must set the rootViewController in the -(BOOL)application:
+didFinishLaunchingWithOptions: method,or it may cause some error(s). The codes may look like this:
 
 ```
-id<ISSContainer> container = [ShareSDK container];
-[container setIPadContainerWithView:sender arrowDirect:UIPopoverArrowDirectionUp];
+-	(BOOL)application:(UIApplication )application didFinishLaunchingWithOptions:(NSDictionary )launchOptions 
+{     
+//……      
+self.window = [[[UIWindow alloc] initWithFrame:[[UIScreen    
+mainScreen] bounds]] autorelease];      
+self.viewController = [[[UINavigationController alloc] init]
+autorelease];             
+self.window.rootViewController = self.viewController;     
+[self.window makeKeyAndVisible];
+       return YES; 
+}
+
 ```
 
-Then the container object passed in the first parameter of the showShareActionSheet method. such as:
+## Step 6：construct the share content and share it
+
+1、Create an object that conforms to ISSContent protocol. Please refer to ShareSDK.h in ShareSDK.framework or ShareSDKDemo to get the specific usage.
+
+2、To show the share content view ,you need to call the showShareActionSheet… method.
+
+3、Share content event usually goes after the ViewDidAppear event, in response to some action(such as a button is pressed). If you really would like to click the button and show the share content view,then you may add the following codes to the buttonPressed method.
 
 ```
-//Pop-up the share menu
-[ShareSDK showShareActionSheet:container
-                         shareList:nil
-                         content:publishContent
-                         statusBarTips:YES
-                         authOptions:authOptions
-                         shareOptions:shareOptions
-                         result:^(ShareType type, SSResponseState state, id<ISSPlatformShareInfo> statusInfo, id<ICMErrorInfo> error, BOOL end) {
-                                if (state == SSResponseStateSuccess)
-                                {
-                                    NSLog(@"Share Success!");
-                                }
-                                else if (state == SSResponseStateFail)
-                                {
-                                    NSLog(@"Share Fail,Error code:%d,Error description:%@", [error errorCode], [error errorDescription]);
-                                }
-                            }];
+NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"ShareSDK"  ofType:@"jpg"];  //make sure you actually have the picture in your project
+
+//Create a share content object
+id<ISSContent> publishContent = [ShareSDK content:@"Share Content"                                           
+          defaultContent:@" The default share content. No content displayed"                                                            
+image:[ShareSDK imageWithPath:imagePath]                                              
+title:@"ShareSDK"                                          
+  url:@"http://www.sharesdk.cn"                                           
+description:@"This is a test message"                                             
+  mediaType:SSPublishContentMediaTypeNews];
+
+//show share content view 
+[ShareSDK showShareActionSheet:nil                     
+                       shareList:nil                     
+                         content:publishContent         
+                  statusBarTips:YES                      
+                    authOptions:nil                      
+                   shareOptions: nil                     
+                          result:^(ShareType type, SSResponseState state, id<ISSPlatformShareInfo> statusInfo, id<ICMErrorInfo> error, BOOL end) 
+{                                                
+if (state == SSResponseStateSuccess)                                                            
+{                                         
+             NSLog(@"Share Success!");                                        
+       }                                         
+else if (state == SSResponseStateFail)                                                      
+{                                         
+NSLog(@"Share Fail,Error code:%d,Error description:%@", [error  
+errorCode], [error errorDescription]);                                                
+       }                             
+}];
+
 ```
 
-## Option: Use server hosting mode initialization SDK
+Congratulations!you make it and the result may look like the following snapshop.
 
-To use the hosted mode can put the AppKey of social platforms into ShareSDK server hosting, no need to initialize the social platform information in native code. Configure the application information in the following figure:
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-5.png)
 
-![img](http://getsharesdk.com/doc/images/8/83/ios_doc_008.png)
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-6.png)
 
-Open *AppDelegate.m (* represents your project name), Import the ShareSDK.h file header
+
+## Option 1：The way to share content for iPad 
+
+1、If you need to use ShareSDK on the iPad,you need to use the +container method of ShareSDK class to create an object that conforms to ISSContainer protocol. 
+and call setIPadContainer series method to set the iPad container.
+
+2、In general, we recommend you to use a child view of ViewController as the "anchor" to be the container. It can be an button、custom view etc. Only in this way do the share view and authorization view display correctly.
+
+3、Call the showShareActionSheet… method. And notice that the above container object should be one of the parameters. Here is an example:
+
+```
+//1,Create a container object
+id<ISSContainer> container = [ShareSDK container]; 
+
+//2,set the iPad container(in this example sender is a button)
+[container setIPadContainerWithView:sender  
+                          arrowDirect:UIPopoverArrowDirectionUp];
+
+//3,Pop-up the share menu 
+[ShareSDK showShareActionSheet:container                          
+                   shareList:nil       
+                     content:publishContent         
+              statusBarTips:YES                         
+                authOptions:authOptions                        
+               shareOptions:shareOptions                          
+                      result:^(ShareType type, SSResponseState state, id<ISSPlatformShareInfo> statusInfo, id<ICMErrorInfo> error, BOOL end) 
+{                                 
+     if (state == SSResponseStateSuccess)                                 
+     {                                     
+         NSLog(@"Share Success!");                                 
+     }                                 
+     else if (state == SSResponseStateFail)                                 
+     {                                     
+         NSLog(@"Share Fail,Error code:%d,Error description:%@", 
+         [error errorCode], [error errorDescription]);                                 
+     }                             
+}]; 
+```
+
+## Option 2：Use “The Sever Hosting” Mode to initialize SDK
+
+1、The Sever Hosting mode is a way that never need to initialize the social platform information in code any more.You can just set the social platform informations(such as Appkey、AppSecret etc) in mob management background system(http://dashboard.mob.com/). And it looks like this:
+
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-7.png)
+
+2、Here are the codes that replace the Step 3 and Step 4 to initialize the ShareSDK and social platforms:
 
 ```
 #import <ShareSDK/ShareSDK.h>
 ```
 
-In the - (BOOL) application: didFinishLaunchingWithOptions: method calls registerApp method to initialize the SDK
-
 ```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-    [ShareSDK registerApp:@"api20" useAppTrusteeship:YES];    //参数为ShareSDK官网中添加应用后得到的AppKey
-    
-    //……
+-	(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{     
+//[ShareSDK registerApp:@"***"]; // *** is the Appkey of Mob app
 
-    return YES;
+// Here is the way of using The Sever Hosting mode
+//the parameter YES means use The Sever Hosting mode
+      [ShareSDK registerApp:@"***" useAppTrusteeship:YES];    
+      //……      
+      return YES; 
 }
 ```
-
-> Note: If you have previously been operated in step 3 to initialize, please change registerApp: method to registerApp: useAppTrusteeship: method. And methods useAppTrusteeship parameter is set to YES, to activate hosted mode.
-
-When using the server hosting the configuration information to initialize, due to get information from the server has a certain time delay, so as to ensure that you can call the relevant function after initialized platform, SDK provides a waitAppSettingComplete methods used to perform related operations wait for set completion of the App information. Its usage is as follows:
+3、When changing the configuration information of Mob application in The Server Hosting mode, it needs some time(about 15 minutes) to really get worked. 
+SDK provides a waitAppSettingComplete methods to make sure the change is getting works.You can use it like this: 
 
 ```
-[ShareSDK waitAppSettingComplete:^{
-
-        // Calls the ShareSDK API
-
+[ShareSDK waitAppSettingComplete:^{          
+      // Calls the ShareSDK API  
 }];
 ```
 
-## Option: Configure WeChat Platform
+## Option 3：the specific way to integrate WeChat
 
 There is a [WeChat platform integration examples](https://github.com/ShareSDKPlatform/ShareSDKWeChatIntegrationSample) available for download.
 
