@@ -2,17 +2,17 @@
 
 ## Step 1：Import the ShareSDK to your project
 
-1、Download the latest version of the ShareSDK, then you will get the following files.
+* 1、Download the latest version of the ShareSDK, then you will get the following files.
 
 ![img](http://www.mob.com/html/images/github/sharesdk-integrate-1.png)
 
-2、Select the ShareSDK file and drag into your project (or just holding down the Control key on your keyboard and click your project,namely right-click your project, and choose “Add Files to …”).
+* 2、Select the ShareSDK file and drag into your project (or just holding down the Control key on your keyboard and click your project,namely right-click your project, and choose “Add Files to …”).
 
 then you will see the following window, check the "Copy items into destination group's folder (if needed)" and click "Finish" button.
 
 ![img](http://www.mob.com/html/images/github/sharesdk-integrate-2.png)
 
-3、Now you have added the ShareSDK file to your project and it will look like this:
+* 3、Now you have added the ShareSDK file to your project and it will look like this:
 
 ![img](http://www.mob.com/html/images/github/sharesdk-integrate-3.png)
 
@@ -28,10 +28,13 @@ libz.1.2.5.dylib
 
 **Optional Framework：**
 Social.framework     necessary for the SSO Login Tencent weibo（iOS6.0+）
+
 Accounts.framework   necessary for the SSO Login Tencent weibo（iOS6.0+）
 
 libstdc++.dylib       necessary for the SSO Login of QZone or QQ Friend share 
+
 libsqlite3.dylib      necessary for the SSO Login of QZone or QQ Friend share 
+
 Security.framework    necessary for the SSO Login of QZone or QQ Friend share or Google+ platform
 
 CoreMotion.framework        necessary for Google+ platform
@@ -48,9 +51,9 @@ The steps of adding the framework:
 
 ## Step3: import the header files and register for a Appkey
 
-1、Log in to http://reg.sharesdk.cn/ to register to be a Mob developer , and click [here](http://dashboard.mob.com/ShareSDK#/) to create a Mob application, then you will get the Appkey.
+* 1、Log in to http://reg.sharesdk.cn/ to register to be a Mob developer , and click [here](http://dashboard.mob.com/ShareSDK#/) to create a Mob application, then you will get the Appkey.
 
-2、Open AppDelegate.m to import the .h file 
+* 2、Open AppDelegate.m to import the .h file 
 
 ```
 #import <ShareSDK/ShareSDK.h>
@@ -130,11 +133,11 @@ self.window.rootViewController = self.viewController;
 
 ## Step 6：construct the share content and share it
 
-1、Create an object that conforms to ISSContent protocol. Please refer to ShareSDK.h in ShareSDK.framework or ShareSDKDemo to get the specific usage.
+* 1、Create an object that conforms to ISSContent protocol. Please refer to ShareSDK.h in ShareSDK.framework or ShareSDKDemo to get the specific usage.
 
-2、To show the share content view ,you need to call the showShareActionSheet… method.
+* 2、To show the share content view ,you need to call the showShareActionSheet… method.
 
-3、Share content event usually goes after the ViewDidAppear event, in response to some action(such as a button is pressed). If you really would like to click the button and show the share content view,then you may add the following codes to the buttonPressed method.
+* 3、Share content event usually goes after the ViewDidAppear event, in response to some action(such as a button is pressed). If you really would like to click the button and show the share content view,then you may add the following codes to the buttonPressed method.
 
 ```
 NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"ShareSDK"  ofType:@"jpg"];  //make sure you actually have the picture in your project
@@ -179,12 +182,12 @@ Congratulations!you make it and the result may look like the following snapshop.
 
 ## Option 1：The way to share content for iPad 
 
-1、If you need to use ShareSDK on the iPad,you need to use the +container method of ShareSDK class to create an object that conforms to ISSContainer protocol. 
+* 1、If you need to use ShareSDK on the iPad,you need to use the +container method of ShareSDK class to create an object that conforms to ISSContainer protocol. 
 and call setIPadContainer series method to set the iPad container.
 
-2、In general, we recommend you to use a child view of ViewController as the "anchor" to be the container. It can be an button、custom view etc. Only in this way do the share view and authorization view display correctly.
+* 2、In general, we recommend you to use a child view of ViewController as the "anchor" to be the container. It can be an button、custom view etc. Only in this way do the share view and authorization view display correctly.
 
-3、Call the showShareActionSheet… method. And notice that the above container object should be one of the parameters. Here is an example:
+* 3、Call the showShareActionSheet… method. And notice that the above container object should be one of the parameters. Here is an example:
 
 ```
 //1,Create a container object
@@ -217,11 +220,11 @@ id<ISSContainer> container = [ShareSDK container];
 
 ## Option 2：Use “The Sever Hosting” Mode to initialize SDK
 
-1、The Sever Hosting mode is a way that never need to initialize the social platform information in code any more.You can just set the social platform informations(such as Appkey、AppSecret etc) in mob management background system(http://dashboard.mob.com/). And it looks like this:
+* 1、The Sever Hosting mode is a way that never need to initialize the social platform information in code any more.You can just set the social platform informations(such as Appkey、AppSecret etc) in mob management background system(http://dashboard.mob.com/). And it looks like this:
 
 ![img](http://www.mob.com/html/images/github/sharesdk-integrate-7.png)
 
-2、Here are the codes that replace the Step 3 and Step 4 to initialize the ShareSDK and social platforms:
+* 2、Here are the codes that replace the Step 3 and Step 4 to initialize the ShareSDK and social platforms:
 
 ```
 #import <ShareSDK/ShareSDK.h>
@@ -239,7 +242,7 @@ id<ISSContainer> container = [ShareSDK container];
       return YES; 
 }
 ```
-3、When changing the configuration information of Mob application in The Server Hosting mode, it needs some time(about 15 minutes) to really get worked. 
+* 3、When changing the configuration information of Mob application in The Server Hosting mode, it needs some time(about 15 minutes) to really get worked. 
 SDK provides a waitAppSettingComplete methods to make sure the change is getting works.You can use it like this: 
 
 ```
@@ -250,167 +253,162 @@ SDK provides a waitAppSettingComplete methods to make sure the change is getting
 
 ## Option 3：the specific way to integrate WeChat
 
-There is a [WeChat platform integration examples](https://github.com/ShareSDKPlatform/ShareSDKWeChatIntegrationSample) available for download.
+* 1、Log in to WeChat open platform (http://open.weixin.qq.com/) to become a WeChat developer and create a application to get the app’s AppID,AppSecret.
 
-Login WeChat open platform (http://open.weixin.qq.com/). Registration application and obtain the AppID, open *-Info.plist (* represents your project name). Add a WeChat callback URL Scheme, The format is: WeChat AppID (eg: wx4868b35061f87885). Procedure as shown:
+* 2、Back to your project,choose the -Info.plist (- represents your project name) file. Add a WeChat URL Scheme key, the value is WeChat AppID (eg: wx4868b35061f87885). Here is a example:
 
-![img](http://getsharesdk.com/doc/images/7/75/ios_doc_009.png)
 
-Open * AppDelegate.m (* represents your project name), import WeChat SDK header file:
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-8.png)
+
+* 3、Open  -AppDelegate.m ( -represents your project name), import WeChat SDK’s header file:
 
 ```
 #import "WXApi.h"
 ```
 
-Check whether the handleOpenURL method added, if not then add the following code:
+Check whether the handleOpenURL method had been added, if not then add the following codes(in AppDelegate.m file):
 
 ```
-- (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
-{
-    return [ShareSDK handleOpenURL:url
-                            wxDelegate:self];
-}
+-	(BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url 
+{     
+return [ShareSDK handleOpenURL:url wxDelegate:self]; 
+} 
 
-- (BOOL)application:(UIApplication *)application
-                openURL:(NSURL *)url
-                sourceApplication:(NSString *)sourceApplication
-                annotation:(id)annotation
-{
-    return [ShareSDK handleOpenURL:url
-                   sourceApplication:sourceApplication
-                   annotation:annotation
-                   wxDelegate:self];
+ - (BOOL)application:(UIApplication *)application                 openURL:(NSURL *)url   sourceApplication:(NSString *)sourceApplication                 annotation:(id)annotation 
+{     
+      return [ShareSDK handleOpenURL:url       
+sourceApplication:sourceApplication                      
+        annotation:annotation         
+        wxDelegate:self]; 
 }
 ```
 
-* Native code initialization
+* 4、Native code mode
 
-In - application: didFinishLaunchingWithOptions: method add the following statement:
+There are 2 methods to share content to WeChat,but if you want to use WeChat account to authorize and get the user’s information ,you need to use the method with appSecret parameter.
 
 ```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-       //...
+-	(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{        
+      //...         
+//Initialize WeChat Application 
+//The parameter “wx6dd7a9b94f3dd72a” is the AppID of WeChat App   
+//[ShareSDK connectWeChatWithAppId:@"wx6dd7a9b94f3dd72a"                                 
+//                         wechatCls:[WXApi class]];     
 
-       //Initialize WeChat Application
-      [ShareSDK connectWeChatWithAppId:@"wx6dd7a9b94f3dd72a"  // This parameter is the AppID of WeChat Application
-                             wechatCls:[WXApi class] ];
-      //...
+//you can use WeChat account to authorize using this method
+[ShareSDK connectWeChatWithAppId:@"wx4868b35061f87885"
+                      appSecret:@"64020361b8ec4c99936c0e3999a9f249"  
+                      wechatCls:[WXApi class]];
+      
+      //... 
+}
+
+```
+
+* 5、The Server hosting mode
+
+There’s not need to initialize the application configuration by code in this mode. Since ShareSDK relies on WeChat SDK to share, so you still need to  add a line of code in - application: didFinishLaunchingWithOptions: method, to import the WeChat SDK classes. Here is the example:
+
+```
+-	(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{        
+//...        
+// Add the WeChat SDK if your project or ShareSDK still don’s have one
+      [ShareSDK importWeChatClass:[WXApi class] ];         
+//... 
 }
 ```
 
-* Server hosting mode initialization
+## Option 4：the specific way to integrate QQ 
 
-In this mode does not require initialize the application configuration by native code. Since need to rely on WeChat SDK to share, so you need to import the WeChat SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+* 1、Log in to Open QQ platform (http://open.qq.com/)to become a developer and create a application to get the app’s AppID.
 
-```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-       //...
+* 2、Back to your project, choose the -Info.plist (- represents your project name) file. Add a URL Scheme for key, the value’s format is: "QQ" +the hexadecimal number of AppID (if the length of hexadecimal number is less than 8,then fill with zero to make sure the length is 8). Here is a example,if the hexadecimal number of your AppID is 5FB8B52,then the final value of the URL Scheme is QQ05FB8B52.
 
-      // Importing WeChat SDK, if you do not share the WeChat can not call this method
-      [ShareSDK importWeChatClass:[WXApi class] ];
 
-       //...
-}
-```
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-9.png)
 
-## Option: Configure QQ Platform
-
-Login QQ Connect website (http://connect.qq.com/). Registered as a developer and registration applications made AppId (can be used the configure QZone application Id). Open *-Info.plist(* represents your project name). Add a callback for QQ client URL Scheme. in the format: "QQ" + AppId hexadecimal number (hexadecimal number conversion is not enough if appId 8 in leading zeros, such as the conversion is: 5FB8B52, then eventually fill as: QQ05FB8B52). Procedure as shown:
-
-![img](http://getsharesdk.com/doc/images/7/75/ios_doc_009.png)
-
-Then open the project * AppDelegate.m (* represents your project name) file, import QQSDK header file:
+* 3、Open  -AppDelegate.m ( -represents your project name), import QQSDK
+SDK header file:
 
 ```
-#import <TencentOpenAPI/QQApiInterface.h>
+#import <TencentOpenAPI/QQApiInterface.h> 
 #import <TencentOpenAPI/TencentOAuth.h>
 ```
 
-Check whether the method handleOpenURL added, if not then add the following code:
+Check whether the handleOpenURL method  is added, if not then add the following codes(in AppDelegate.m file):
 
 ```
-- (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
-{
-    return [ShareSDK handleOpenURL:url
-                            wxDelegate:self];
-}
+-	(BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url 
+{     
+return [ShareSDK handleOpenURL:url wxDelegate:self]; 
+} 
 
-- (BOOL)application:(UIApplication *)application
-                openURL:(NSURL *)url
-                sourceApplication:(NSString *)sourceApplication
-                annotation:(id)annotation
-{
-    return [ShareSDK handleOpenURL:url
-                   sourceApplication:sourceApplication
-                   annotation:annotation
-                   wxDelegate:self];
+- (BOOL)application:(UIApplication *)application                 openURL:(NSURL *)url   sourceApplication:(NSString *)sourceApplication                 annotation:(id)annotation 
+{     
+      return [ShareSDK handleOpenURL:url       
+sourceApplication:sourceApplication                      
+        annotation:annotation         
+        wxDelegate:self]; 
 }
 ```
 
-* Native code initialization:
+* 4、Native code mode
 
-In - (BOOL)application: didFinishLaunchingWithOptions: method, Add the following statement:
+Add the codes in -(BOOL)application: didFinishLaunchingWithOptions: method
 
 ```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-        //...
-
-        //Initialize QQ Platform
-        [ShareSDK connectQQWithQZoneAppKey:@"100371282"                 //Fill in the application of QQ AppId
-                         qqApiInterfaceCls:[QQApiInterface class]
-                           tencentOAuthCls:[TencentOAuth class] ];
-
-        //...
+-	(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{        
+      //...        
+//Initialize QQ Platform  
+//The parameter “100371282” is the AppID of QQ App   
+[ShareSDK connectQQWithQZoneAppKey:@"100371282"                                              
+                   qqApiInterfaceCls:[QQApiInterface class]                            
+                     tencentOAuthCls:[TencentOAuth class] ];
+      
+      //... 
 }
 ```
 
-* Server hosting mode initialization
+* 5、The Server hosting mode
 
-In this mode does not require initialize the application configuration by native code. Since need to rely on QQ SDK to share, so you need to import the QQ SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+There’s not need to initialize the application configuration by code in this mode. Since ShareSDK relies on QQ SDK to share, so you still need to add a line of code in- application: didFinishLaunchingWithOptions: method, to import the QQ SDK classes. Here is the example:
 
 ```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-        //...
-
-        //Importing QQ Connect and QQ friends require external libraries type, and if you do not QZone SSO and QQ friends to share can not call this method
-        [ShareSDK importQQClass:[QQApiInterface class] 
-                tencentOAuthCls:[TencentOAuth class] ];
-
-
-        //...
+-	(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{        
+      //...        
+// Add the QQ SDK if your project or ShareSDK still don’s have one 
+[ShareSDK importQQClass:[QQApiInterface class]                   
+         tencentOAuthCls:[TencentOAuth class] ];          
+      //... 
 }
 ```
 
-> Note: The mobile QQ developer platform registered appId, when initializing need to use -connectQQWithAppId:qqApiCls: method.
+## Option 5：the specific way to integrate Google+ 
 
-## Option: Configure Google+ Platform
+* 1、	Log in to Google+ Developer platform to become a developer
+(https://code.google.com/apis/console/) and create a application to get the app’s ClientID、ClientSecret、redirectUri etc.
 
-Login Google+ Developer Platform (https://code.google.com/apis/console/) Register the application and get the ClientID.
+* 2、Back to your project , add “-ObjC” to Other linker flags. Here are steps:
 
-Confirm whether GoogleOpenSource.framework and GooglePlus.framework have been added to the project. if not, from ShareSDK package Extend directory to GooglPlusSDK dragged into the project directory. As shown:
 
-![img](http://getsharesdk.com/doc/images/3/39/ios_doc_010.png)
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-10.png)
 
-Open the Build Settings, add -ObjC to Other linker flags. Procedure as shown:
+* 3、Back to your project , choose the -Info.plist (- represents your project name) file. Add a Google+ URL Scheme key and a URL identifier key, the value both are the BundleID (eg cn.appgo.sharebyone). Here are steps:
 
-![img](http://getsharesdk.com/doc/images/c/c1/ios_doc_011.jpg)
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-11.jpg)
 
-Open (* represents your project name) *-Info.plist. Add a URL Scheme for Google+ callback client, in the format: BundleID (eg cn.appgo.sharebyone). Meanwhile URL identifier also need to fill BundleID. Procedure as shown:
-
-![img](http://getsharesdk.com/doc/images/a/a6/ios_doc_012.jpg)
-
-Then open the project * AppDelegate.m (* represents your project name) file. Importing Google+ header files:
+* 4、Open  -AppDelegate.m ( -represents your project name), import Google+
+SDK header file:
 
 ```
 #import <GoogleOpenSource/GoogleOpenSource.h>
 #import <GooglePlus/GooglePlus.h>
 ```
-
-Check whether the method handleOpenURL added, if not then add the following code:
+Check whether the handleOpenURL method had been added, if not add the following codes(in AppDelegate.m file):
 
 ```
 - (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
@@ -431,64 +429,59 @@ Check whether the method handleOpenURL added, if not then add the following code
 }
 ```
 
-* Native code initialization:
+* 5、Native code mode
 
-In - application: didFinishLaunchingWithOptions: method Add the following statement:
+Add the codes in -(BOOL)application: didFinishLaunchingWithOptions: method
 
 ```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-       //...
-
-       //Initialize Google+ Platform
-       [ShareSDK connectGooglePlusWithClientId:@"232554794995.apps.googleusercontent.com"        //Fill in the ClientID of application 
-                                             clientSecret:@"PEdFgtrMw97aCvf0joQj7EMk"                                          //Fill in the ClientSecret of application
-                                             redirectUri:@"http://localhost"                                                               //Redirect uri
-                                             signInCls:[GPPSignIn class]
-                                             shareCls:[GPPShare class] ];
-
-       //...
+-	(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{        
+      //...        
+//Initialize Google+ Platform  
+//the Google+ app’s ClientID、ClientSecret、redirectUri 
+      [ShareSDK connectGooglePlusWithClientId:
+                 @"232554794995.apps.googleusercontent.com"                                                  
+                 clientSecret:@"PEdFgtrMw97aCvf0joQj7EMk"                                                                                        
+                 redirectUri:@"http://localhost"                                                                                                            
+                 signInCls:[GPPSignIn class]                                               
+                 shareCls:[GPPShare class] ];
+      
+      //... 
 }
 ```
 
-* Server hosting mode initialization
+* 6、The Server hosting mode
 
-In this mode does not require initialize the application configuration by native code. Since need to rely on Google+ SDK to share, so you need to import the Google+ SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+There’s not need to initialize the application configuration by code in this mode. Since ShareSDK relies on Google+ SDK to share, so you still need to  add a line of code in - application: didFinishLaunchingWithOptions: method, to import the Google+ SDK classes. Here is the example:
 
 ```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-       //……
-
-       [ShareSDK importGooglePlusClass:[GPPSignIn class]
-                            shareClass:[GPPShare class] ];
-
-       //……
+-	(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{        
+      //...        
+// Add the Google+ SDK if your project or ShareSDK still don’s have one 
+[ShareSDK importGooglePlusClass:[GPPSignIn class]                              
+                       shareClass:[GPPShare class] ];
+      //... 
 }
+
 ```
 
-> Note: integration of this platform, the system can only run on iOS 5.0 version above.
+## Option 6：the specific way to integrate Pinterest
 
-## Option: Configure Pinterest Platform
+* 1、Log in to Pinterest developer platform (http://developers.pinterest.com/) to become a developer and Create a application to get the app’s ClientID.
 
-Login Pinterest Developer Platform (http://developers.pinterest.com/) registration application and get the ClientID.
+* 2、Back to your project,choose the -Info.plist (- represents your project name) file. Add a WeChat URL Scheme key, and the value is: pin + ClientID
+ (eg: pin1432928). Here is a example:
 
-Confirm whether Pinterest.framework been added to the project, if not from ShareSDK package Extend directory to Pinterest.embeddedframework dragged into the project directory. Figure:
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-12.png)
 
-![img](http://getsharesdk.com/doc/images/f/f9/ios_doc_013.png)
-
-Open *-Info.plist (* represents your project name). Find the URL types configuration items (if not then add), in the URL types -- URL Schemes add a Scheme for Pinterest's (if not add will cause not return application). The format is: pin + clientID (which you are applying in Pinterest clientID). Such as: pin1432928. As shown:
-
-![img](http://getsharesdk.com/doc/images/e/e5/ios_doc_014.jpg)
-
-Then open *AppDelegate.m (* represents your project name) file, import Pinterest header files:
+* 3、Open  -AppDelegate.m ( -represents your project’s name), import Pinterest
+SDK header file:
 
 ```
 #import <Pinterest/Pinterest.h>
 ```
-
-Check whether the method handleOpenURL added, if not then add the following code:
-
+Check whether the handleOpenURL method had been added, if not add the following codes(in AppDelegate.m file):
 ```
 - (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
 {
@@ -508,9 +501,9 @@ Check whether the method handleOpenURL added, if not then add the following code
 }
 ```
 
-* Native code initialization:
+* 4、Native code mode
 
-In - application: didFinishLaunchingWithOptions: method add the following statement:
+Add the codes in -(BOOL)application: didFinishLaunchingWithOptions: method
 
 ```
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -526,28 +519,28 @@ In - application: didFinishLaunchingWithOptions: method add the following statem
 }
 ```
 
-* Server hosting mode initialization
+* 5、The Server hosting mode
 
-In this mode does not require initialize the application configuration by native code. Since need to rely on Pinterest SDK to share, so you need to import the Pinterest SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
+There’s not need to initialize the application configuration by code in this mode. Since ShareSDK relies on Pinterest SDK to share, so you still need to add a line of code in - application: didFinishLaunchingWithOptions: method, to import the Pinterest SDK classes. Here is the example:
 
 ```
 [ShareSDK importPinterestClass:[Pinterest class] ];
 ```
 
-## Option: Configure YiXin Platform
+## Option 7：the specific way to integrate YiXin
 
-Login YiXin open platform (http://open.yixin.im/) registration application and get the AppID, open *-Info.plist (* represents your project name). Add a URL Scheme for the client callback, in the format: YiXin AppID (eg: yx0d9a9f9088ea44d78680f3274da1765f). Procedure as shown:
+* 1、Log in to YiXin open platform (http://open.yixin.im/) to become a YiXin developer and create a application to get the app’s AppID.
 
-![img](http://getsharesdk.com/doc/images/7/75/ios_doc_009.png)
+* 2、Back to your project,choose the -Info.plist (- represents your project name) file. Add a YiXin URL Scheme key, the value is YiXin AppID (eg: yx0d9a9f9088ea44d78680f3274da1765f). Here is a example:
 
-Open * AppDelegate.m (* represents your project name) file, import YiXin SDK header file:
 
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-13.png)
+
+* 3、Open  -AppDelegate.m ( -represents your project name), import YiXin SDK header file:
 ```
 #import "YXApi.h"
 ```
-
-Check whether the method handleOpenURL added, if not then add the following code:
-
+Check whether the handleOpenURL method  is added, if not then add the following codes(in AppDelegate.m file):
 ```
 - (BOOL)application:(UIApplication *)application  handleOpenURL:(NSURL *)url
 {
@@ -567,35 +560,36 @@ Check whether the method handleOpenURL added, if not then add the following code
 }
 ```
 
-* Native code initialization:
+* 4、Native code mode
 
-In - application: didFinishLaunchingWithOptions: method add the following statement:
+Add the codes in -(BOOL)application: didFinishLaunchingWithOptions: method
 
 ```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-       //……
-
-       //Initialize YiXin Platform
-       [ShareSDK connectYiXinWithAppId:@"yx0d9a9f9088ea44d78680f3274da1765f"
-                             yixinCls:[YXApi class] ];
-
-      //……
+-	(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{        
+      //...        
+//Initialize YiXin Platform  
+//The parameter “yx0d9a9f9088ea44d78680f3274da1765f” is the AppID 
+[ShareSDK connectYiXinWithAppId:
+                             @"yx0d9a9f9088ea44d78680f3274da1765f"                              
+                         yixinCls:[YXApi class] ];
+      
+      //... 
 }
-```
-
-* Server hosting mode initialization
-
-In this mode does not require initialize the application configuration by native code. Since need to rely on YiXin SDK to share, so you need to import the YiXin SDK classes. In - application: didFinishLaunchingWithOptions: method, add the following statement:
 
 ```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-       //……
 
-      //Importing YiXin needs external library type, if you do not share the YIXin can not call this method
+* 5、The Server hosting mode
+
+There’s not need to initialize the application configuration by code in this mode. Since ShareSDK relies on YiXin SDK to share, so you still need to  add a line of code in - application: didFinishLaunchingWithOptions: method, to import the YiXin SDK classes. Here is the example:
+
+```
+-	(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions 
+{        
+      //...        
+// Add the YiXin SDK if your project or ShareSDK still don’s have one 
       [ShareSDK importYiXinClass:[YXApi class] ];
-
-       //……
+       
+      //... 
 }
 ```
