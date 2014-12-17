@@ -20,29 +20,27 @@ then you will see the following window, check the "Copy items into destination g
 
 **Indispensable Framework：**
 
-SystemConfiguration.framework  
-QuartzCore.framework  
-CoreTelephony.framework  
-libicucore.dylib 
-libz.1.2.5.dylib
+1. SystemConfiguration.framework  
+2. QuartzCore.framework  
+3. CoreTelephony.framework  
+4. libicucore.dylib 
+5. libz.1.2.5.dylib
 
 **Optional Framework：**
-Social.framework     necessary for the SSO Login Tencent weibo（iOS6.0+）
 
-Accounts.framework   necessary for the SSO Login Tencent weibo（iOS6.0+）
+1. Social.framework     necessary for the SSO Login Tencent weibo（iOS6.0+）
+2. Accounts.framework   necessary for the SSO Login Tencent weibo（iOS6.0+）
 
-libstdc++.dylib       necessary for the SSO Login of QZone or QQ Friend share 
+1. libstdc++.dylib       necessary for the SSO Login of QZone or QQ Friend share 
+2. libsqlite3.dylib      necessary for the SSO Login of QZone or QQ Friend share 
+3. Security.framework    necessary for the SSO Login of QZone or QQ Friend share or Google+ platform
 
-libsqlite3.dylib      necessary for the SSO Login of QZone or QQ Friend share 
-
-Security.framework    necessary for the SSO Login of QZone or QQ Friend share or Google+ platform
-
-CoreMotion.framework        necessary for Google+ platform
-CoreLocation.framework      necessary for Google+ platform 
-MediaPlayer.framework       necessary for Google+ platform 
-CoreText.framework          necessary for Google+ platform
-AssetsLibrary.framework     necessary for Google+ platform 
-MessageUI.framework         necessary for Mail or SMS 
+1. CoreMotion.framework        necessary for Google+ platform
+2. CoreLocation.framework      necessary for Google+ platform 
+3. MediaPlayer.framework       necessary for Google+ platform 
+4. CoreText.framework          necessary for Google+ platform
+5. AssetsLibrary.framework     necessary for Google+ platform 
+6. MessageUI.framework         necessary for Mail or SMS 
 
 The steps of adding the framework:
 
