@@ -397,7 +397,7 @@ There’s not need to initialize the application configuration by code in this m
 
 * 3、Back to your project , choose the -Info.plist (- represents your project name) file. Add a Google+ URL Scheme key and a URL identifier key, the value both are the BundleID (eg cn.appgo.sharebyone). Here are steps:
 
-![img](http://www.mob.com/html/images/github/sharesdk-integrate-11.jpg)
+![img](http://www.mob.com/html/images/github/sharesdk-integrate-11.png)
 
 * 4、Open  -AppDelegate.m ( -represents your project name), import Google+
 SDK header file:
