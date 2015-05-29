@@ -178,6 +178,8 @@ Congratulations!you make it and the result may look like the following snapshop.
 ![img](http://www.mob.com/html/images/github/sharesdk-integrate-6.png)
 
 
+## If you need to share to sina weib using the sina weibo sdk,you need to add a "-ObjC" flags in Other Linker Flags of Build Setting.
+
 ## Option 1：The way to share content for iPad 
 
 * 1、If you need to use ShareSDK on the iPad,you need to use the +container method of ShareSDK class to create an object that conforms to ISSContainer protocol. 
